@@ -103,6 +103,53 @@ footer{text-align:center;color:#777;padding:20px;font-size:11px}
 
 <footer>GBP/USD TITAN SIGNAL AI • DEMO EDITION</footer>
 
+async function loadGBPUSD() {
+  const status = document.getElementById("scanner");
+  const signal = document.getElementById("signal");
+  const message = document.getElementById("message");
+
+  try {
+    const response = await fetch(
+      "https://honey-sucker-gbpusd.lerefoloseth8.workers.dev/"
+    );
+
+    if (!response.ok) {
+      throw new Error("Market feed unavailable");
+    }
+
+    const data = await response.json();
+
+    if (!data.price || data.symbol !== "GBP/USD") {
+      throw new Error("Invalid GBP/USD data");
+    }
+
+    if (status) {
+      status.innerText = "GBP/USD DATA CONNECTED • SIMULATION";
+    }
+
+    if (signal) {
+      signal.innerText = "GBP/USD: " + data.price;
+    }
+
+    if (message) {
+      message.innerText =
+        "MARKET FEED CONNECTED • " + data.timestamp;
+    }
+
+  } catch (error) {
+    if (status) {
+      status.innerText = "WAITING FOR GBP/USD FEED";
+    }
+
+    if (message) {
+      message.innerText = error.message;
+    }
+  }
+}
+
+loadGBPUSD();
+setInterval(loadGBPUSD, 60000);
+
 <script>
 function refreshStatus(){
 document.getElementById("direction").innerText="NO TRADE";
