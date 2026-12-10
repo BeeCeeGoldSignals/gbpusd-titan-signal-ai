@@ -161,6 +161,52 @@ document.getElementById("sl").innerText="---";
 document.getElementById("tp").innerText="---";
 }
 refreshStatus();
+
+async function loadGBPUSD() {
+  const priceElement = document.getElementById("price");
+  const statusElement = document.getElementById("scanner");
+
+  try {
+    const response = await fetch(
+      "https://honey-sucker-gbpusd.lerefoloseth8.workers.dev/"
+    );
+
+    if (!response.ok) {
+      throw new Error("Feed unavailable");
+    }
+
+    const data = await response.json();
+
+    if (
+      data.symbol !== "GBP/USD" ||
+      !Number.isFinite(Number(data.price)) ||
+      data.status !== "MARKET DATA RECEIVED"
+    ) {
+      throw new Error("Invalid market data");
+    }
+
+    if (priceElement) {
+      priceElement.innerText = Number(data.price).toFixed(5);
+    }
+
+    if (statusElement) {
+      statusElement.innerText =
+        "GBP/USD DATA CONNECTED • SIMULATION ONLY";
+    }
+
+  } catch (error) {
+    if (statusElement) {
+      statusElement.innerText = "WAITING FOR GBP/USD DATA";
+    }
+
+    if (priceElement) {
+      priceElement.innerText = "CONNECTING...";
+    }
+  }
+}
+
+loadGBPUSD();
+setInterval(loadGBPUSD, 60000);
 </script>
 </body>
 </html>
