@@ -1,0 +1,1 @@
+# gbpusd-titan-signal-ai
