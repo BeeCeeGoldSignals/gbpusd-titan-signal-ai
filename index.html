@@ -1,1 +1,116 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GBP/USD TITAN SIGNAL AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;padding:16px;background:#080808;
+color:white;font-family:Arial,sans-serif;
+}
+header{
+text-align:center;padding:22px 10px;
+background:linear-gradient(135deg,#160000,#3b0808,#100000);
+border:1px solid #ff4b22;border-radius:16px;
+}
+h1{color:#ff542e;font-size:25px}
+.sub{color:#bbb;font-size:12px}
+.panel{
+background:#151515;border:1px solid #49251c;
+border-radius:13px;padding:16px;margin-top:15px;
+}
+.price{font-size:30px;color:#ffb34d;font-weight:bold}
+.status{color:#ffb34d;font-weight:bold}
+.grid{
+display:grid;grid-template-columns:1fr 1fr;gap:10px;
+}
+.signal{
+padding:15px;text-align:center;border-radius:10px;
+background:#241313;border:1px solid #743020;
+}
+.signal h3{margin:5px;color:#ff7045}
+.value{font-size:19px;font-weight:bold}
+button{
+width:100%;padding:14px;background:#a82713;
+color:white;border:0;border-radius:9px;
+font-size:16px;font-weight:bold;margin-top:12px;
+}
+small{color:#aaa}
+footer{text-align:center;color:#777;padding:20px;font-size:11px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🔥 GBP/USD TITAN 🔥</h1>
+<div>AI SIGNAL INTELLIGENCE</div>
+<p class="sub">SCALPING • INTRADAY • NEWS PROTECTION</p>
+</header>
+
+<div class="panel">
+<small>TRADING PAIR</small>
+<h2>GBP/USD</h2>
+<small>MARKET PRICE</small>
+<div class="price" id="price">CONNECTING...</div>
+<div class="status" id="connection">WAITING FOR MARKET DATA</div>
+</div>
+
+<div class="panel">
+<h3>⚔️ TITAN SIGNAL ENGINE</h3>
+<div class="grid">
+<div class="signal">
+<h3>M1 / M5</h3>
+<div class="value" id="scalp">WAITING</div>
+</div>
+<div class="signal">
+<h3>M15 / H1</h3>
+<div class="value" id="intraday">WAITING</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<h3>📊 TRADE INFORMATION</h3>
+<p>Direction: <b id="direction">NO TRADE</b></p>
+<p>Entry: <b id="entry">---</b></p>
+<p>Stop Loss: <b id="sl">---</b></p>
+<p>Take Profit: <b id="tp">---</b></p>
+<p>Signal strength: <b id="strength">---</b></p>
+</div>
+
+<div class="panel">
+<h3>🇬🇧 🇺🇸 HIGH IMPACT NEWS GUARD</h3>
+<div class="status" id="news">NEWS DATA NOT CONNECTED</div>
+<p><small>UK and US economic events will be monitored here.</small></p>
+</div>
+
+<div class="panel">
+<h3>🛡️ SYSTEM PROTECTION</h3>
+<p>Trading mode: <b style="color:#00e676">SIMULATION ONLY</b></p>
+<p>Automatic trades: DISABLED</p>
+<p>Currency pairs: GBP/USD ONLY</p>
+<p>Unsafe conditions: NO TRADE</p>
+</div>
+
+<button onclick="refreshStatus()">REFRESH DASHBOARD</button>
+
+<footer>GBP/USD TITAN SIGNAL AI • DEMO EDITION</footer>
+
+<script>
+function refreshStatus(){
+document.getElementById("direction").innerText="NO TRADE";
+document.getElementById("scalp").innerText="WAITING";
+document.getElementById("intraday").innerText="WAITING";
+document.getElementById("strength").innerText="NOT ANALYSED";
+document.getElementById("entry").innerText="---";
+document.getElementById("sl").innerText="---";
+document.getElementById("tp").innerText="---";
+}
+refreshStatus();
+</script>
+</body>
+</html>
+
